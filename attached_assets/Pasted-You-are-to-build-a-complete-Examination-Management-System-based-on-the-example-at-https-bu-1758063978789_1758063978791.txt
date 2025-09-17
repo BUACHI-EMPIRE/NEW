@@ -1,0 +1,142 @@
+You are to build a complete **Examination Management System** based on the example at:
+
+https://buachi-empire.github.io/EXAMS-MANAGEMENT-SYSTEM-1.0/
+
+Build it with the following technologies:
+
+- **Backend**: Node.js + Express.js  
+- **Frontend**: HTML, CSS, JavaScript  
+- **Database**: MySQL, accessible via phpMyAdmin for management  
+- **Authentication & Authorization**: roles — Teacher, Headmaster, Developer  
+- Use proper secure practices (password hashing, sessions/cookies)  
+
+---
+
+## 📄 Requirements (features & UI flow)
+
+Replicate the features and UI behavior of the example site. The system should include:
+
+### Authentication
+
+- Sign In page: email + password, “Remember me”, “Forgot password” link  
+- Sign Up / Create Account: username, email, password, confirm password, terms & conditions checkbox  
+- Role selection or assignment (Teacher / Headmaster / Developer)  
+- Logout
+
+### Course Setup
+
+- Input: number of courses → generate input fields for course names  
+- Ability to save the list of courses
+
+### Class Score Configuration
+
+- Option to enable/disable class scores  
+- Enter class score percentage; exam score percentage should adjust accordingly  
+- Button to save configuration
+
+### Grading System Configuration
+
+- Pre-defined options: University System, Secondary School System  
+- Option for a custom grading system (with name, description, custom grade boundaries)  
+- Ability to save, load, delete grading systems
+
+### Student Score Entry (4 steps)
+
+- **Step 1: Batch Settings** — select Class, Term, Academic Year  
+- **Step 2: Student Information** — enter student name, optional teacher’s comment, optional headmaster’s comment  
+- **Step 3: Class Assessment Scores** — for each course; use class score percentage if enabled  
+- **Step 4: Exam Scores** — for each course; calculate weighted exam score and final score if applicable  
+- Ability to add multiple students in a batch, clear form, navigate back/forth between steps
+
+### Student Results and Analytics
+
+- Import students and/or their scores via CSV file  
+- Export data to CSV  
+- Report setup / print report cards  
+- Clear all data  
+- View class statistics: total students, total courses, top performers, etc  
+- Settings for results (e.g. which grading system, display comments, etc.)
+
+---
+
+## 🔧 Roles & Permissions
+
+- **Teacher**  
+  - Can create account, login/logout  
+  - Can create / edit courses  
+  - Can enter students, enter class assessment and exam scores  
+  - Can import/export CSV for their data  
+  - Cannot edit others’ data
+  - When creating account, should be asked to enter his or her institution so that the system can match him or her to his or her appropriate headmaster.
+
+- **Headmaster**  
+  - Can login/logout  
+  - Can view all teachers' data (students, courses, results) read-only  
+  - Can see statistics & analytics across teachers  within his school.
+  - Cannot modify other users’ data (no edits, no deletions, only view)
+  - When creating account, should be asked to enter his or her institution so that the system can match him or her to his or her appropriate teachers.
+
+
+- **Developer (Admin)**  
+  - Full access: can view & modify everything  
+  - Can manage users / roles  
+  - Can see logs and usage (how many logins, data uploads, etc.)  
+  - System maintenance operations (clear data, backup, etc.)
+
+---
+
+## 🛠 Technical details & security
+
+- Use **Express.js** for the server. Define routes/controllers for all features above.  
+- Use **MySQL** database. Use phpMyAdmin as the GUI tool for schema management. Provide SQL scripts or migrations to set up the schema.  
+- Use **sessions** for authentication (or JWTs stored in **httpOnly** cookies). Secure cookies (same-site, secure, etc.).  
+- Hash passwords using **bcrypt**.  
+- Input validation and sanitization on both frontend & backend.  
+- Prevent typical vulnerabilities: SQL injection (use prepared statements or ORM), XSS, CSRF.  
+- For CSV import: validate file structure, sanitize data, handle errors (e.g. missing headers, invalid score values).  
+- Logging of important events (login, user creation, data import, deletion) with timestamps, user IDs, maybe IP address.  
+- Optional: rate limiting on sensitive endpoints (login, signup) to avoid abuse.
+
+---
+
+## ⚙ UI & Frontend behavior
+
+- Use PHP + CSS for layout and styles; make it clean and responsive.  
+- Use JavaScript (vanilla) to handle dynamic behavior:  
+  - Navigating between steps without reloading (for the 4 step student entry)  
+  - Fetch API (`fetch()`) calls to backend for actions (signup, login, saving config, importing CSV, etc.)  
+  - Show success/error messages, maybe modal dialogs for confirmations  
+  - Update parts of page dynamically (e.g. after saving config, show saved grading systems, update statistics when new student added)
+
+---
+
+## 🗂 Database schema suggestions
+
+Here’s a suggested list of tables/fields (you can change as needed, but deliver it):
+
+- `users`: id, username, email, password_hash, role (‘teacher’ / ‘headmaster’ / ‘developer’), created_at, updated_at  
+- `courses`: id, name, created_by (user_id), created_at, updated_at  
+- `grading_systems`: id, name, type (enum), description, boundaries (e.g. JSON or separate table), created_by, created_at  
+- `class_score_config`: id, teacher_id, enabled (boolean), class_score_percentage, exam_score_percentage  
+- `students`: id, name, class, term, academic_year, teacher_id, head_comment, teacher_comment  
+- `exams`: id, course_id, title, date, created_by  
+- `student_scores`: id, student_id, exam_id, class_assessment_score, exam_score, final_score, grade  
+- `logs`: id, user_id, action, metadata, created_at  
+
+---
+
+## 💡 Deliverables
+
+- Folder structure with backend, frontend, public assets.  
+- SQL scripts (or migrations) to set up database tables.  
+- Seed data: initial roles (teacher, headmaster, developer).  
+- Backend routes/controllers/middleware for auth, role checks, CSV import/export.  
+- Frontend pages for all UI flows described above.  
+- Basic styling (CSS) so the UI is clean.  
+- README with setup instructions (including how to connect to MySQL via phpMyAdmin, how to run server, environment variables).  
+
+---
+
+## ✅ Sample prompt ending
+
+“Generate the project scaffold, code files, and example pages for this Examination Management System with all the above features. Ensure roles & permissions are enforced, CSV import works, data is persisted in MySQL, and UI steps map to the example site flow.”  
